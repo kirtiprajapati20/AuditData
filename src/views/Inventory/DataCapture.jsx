@@ -121,17 +121,19 @@ const DataCapture = () => {
     };
 
     const handleScanError = (error) => {
-        setShowScanner(false);
+        console.log("Scanner error:", error);
+
         if (error?.name === "NotAllowedError") {
-            toast.error("Camera permission denied. Enable it in browser settings.");
-            return;
+            toast.error("Camera permission denied.");
+        } else if (error?.name === "NotFoundError") {
+            toast.error("No camera found.");
+        } else if (error?.name === "NotReadableError") {
+            toast.error("Camera already in use.");
+        } else {
+            toast.error("Scanner failed.");
         }
-        if (!window.isSecureContext && location.hostname !== "localhost") {
-            toast.error("Camera requires HTTPS or localhost.");
-            return;
-        }
-        toast.error("Unable to access camera. Try Chrome and back camera.");
     };
+
 
     const handleSaveEntry = async (e) => {
         e.preventDefault();
@@ -160,7 +162,19 @@ const DataCapture = () => {
             return;
         }
 
-        // Keep all fields as-is after save; just acknowledge via toast
+        // Clear all fields after save
+        setFormData({
+            qrCode: "",
+            materialCode: "",
+            packingDate: "",
+            expiryDate: "",
+            mrp: "",
+            boxNumber: "",
+            stockCondition: "",
+            quantity: ""
+        });
+        setErrors({});
+        setTouched({});
         setSavedCount(prev => prev + 1);
         toast.success(isOnline ? "Saved. Will sync to cloud." : "Saved offline. Will sync when online.");
         setShowSuccessPopup(false);
@@ -534,9 +548,7 @@ const DataCapture = () => {
                             onError={handleScanError}
                             constraints={{
                                 video: {
-                                    facingMode: { ideal: "environment" }, // Rear camera on mobile
-                                    width: { ideal: 1280 },
-                                    height: { ideal: 720 }
+                                    facingMode: "environment",
                                 }
                             }}
                             formats={[

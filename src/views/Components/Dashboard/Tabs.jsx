@@ -9,21 +9,11 @@ import CloseIcon from "@mui/icons-material/Close";
 import MenuIcon from '@mui/icons-material/Menu';
 import Person2Icon from '@mui/icons-material/Person2';
 import LogoutIcon from '@mui/icons-material/Logout';
-import NotificationsIcon from '@mui/icons-material/Notifications';
-import LocationOnIcon from '@mui/icons-material/LocationOn';
-import LocationOffIcon from '@mui/icons-material/LocationOff';
-import QrCodeScannerIcon from '@mui/icons-material/QrCodeScanner';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 import PWAInstallButton from "../../../components/PWAInstallButton";
 import { PRIMARY } from "../../../common/color";
-import services from "../../../services";
 import { useAuth } from "../../../context/ProfileUpdateContext";
-import VoiceCall from "../VoiceCall/VoiceCall"; // Comentado no original
-import { useSocket } from "../../../hooks/useSocket"; // Não necessário se usarmos useGeoLocation
-import CallIcon from '@mui/icons-material/Call'; // Comentado no original
-
-import { useGeoLocation } from "../../../hooks/useGeoLocation";
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 const Tabs = () => {
     const { user, logout } = useAuth();
@@ -34,34 +24,17 @@ const Tabs = () => {
 
     const isRoot = location.pathname === "/";
 
-
-
     const [logOutopen, setLogOutOpen] = useState(false);
-
-    // --- ESTADOS PARA O MENU HAMBURGER ---
     const [anchorEl, setAnchorEl] = useState(null);
     const isMenuOpen = Boolean(anchorEl);
-
-    // --- HOOK DE GEOLOCALIZAÇÃO ---
-    const { isConnected, isTracking, start, stop } = useGeoLocation(parsedUser);
 
     const handleOpenMenu = (event) => setAnchorEl(event.currentTarget);
     const handleCloseMenu = () => setAnchorEl(null);
 
-    const handleLogout = async () => {
+    const handleLogout = () => {
         handleCloseMenu();
-        if (isTracking) stop(); // Para o GPS antes de sair
-        await services.auth.LOGOUT();
         logout();
         navigate("/", { replace: true });
-    };
-
-
-
-    const handleGpsToggle = () => {
-        handleCloseMenu();
-        if (!isConnected) return;
-        isTracking ? stop() : start();
     };
 
     const [inventoryUser, setInventoryUser] = useState(null);
@@ -83,7 +56,7 @@ const Tabs = () => {
         <>
             <nav className="w-full bg-[#3b5e4c] shadow-md px-6 py-4 flex justify-between items-center fixed top-0 left-0 z-50 h-[50px]">
 
-                {/* ESQUERDA: BACK + PERFIL */}
+                {/* LEFT: BACK + PROFILE */}
                 <div className="flex items-center">
                     {!isRoot && (
                         <>
@@ -117,12 +90,6 @@ const Tabs = () => {
                         onClose={handleCloseMenu}
                         PaperProps={{ style: { width: '220px', borderRadius: '12px', marginTop: '10px' } }}
                     >
-
-
-
-
-
-
                         <Divider />
 
                         <MenuItem >
@@ -133,12 +100,12 @@ const Tabs = () => {
                 </div>
             </nav>
 
-            {/* MODAL DE LOGOUT */}
+            {/* LOGOUT CONFIRMATION MODAL */}
             {logOutopen && (
                 <div className="fixed inset-0 flex items-center justify-center z-[100] bg-black/40 backdrop-blur-sm">
                     <Card sx={{ minWidth: 320, borderRadius: 4, boxShadow: 24 }}>
                         <CardHeader
-                            action={<IconButton onClick={() => setLogOutOpen(false)}><CloseIcon /></IconButton>}
+                            action={<IconButton ><CloseIcon /></IconButton>}
                             title={<Typography variant="h6" color="error">Confirm Logout</Typography>}
                         />
                         <CardContent>

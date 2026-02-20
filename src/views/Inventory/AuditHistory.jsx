@@ -254,7 +254,7 @@ const AuditHistory = () => {
                                         <TableCell sx={{ fontWeight: "bold" }}>Project</TableCell>
                                         <TableCell sx={{ fontWeight: "bold" }}>Location</TableCell>
                                         <TableCell sx={{ fontWeight: "bold" }}>Type</TableCell>
-                                        <TableCell sx={{ fontWeight: "bold" }}>Sync Date</TableCell>
+                                        <TableCell sx={{ fontWeight: "bold" }}>Create Date</TableCell>
                                         <TableCell sx={{ fontWeight: "bold" }} align="center">Status</TableCell>
                                     </TableRow>
                                 </TableHead>

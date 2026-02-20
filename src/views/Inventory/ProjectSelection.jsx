@@ -2,9 +2,8 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useInventory } from "../../context/InventoryContext";
 import { Box, Typography, Button, Card, CardContent, Grid, Container, Paper } from "@mui/material";
-import img from '../../assets/icon.png';
-import PWAInstallButton from "../../components/PWAInstallButton";
-
+import logo from '../../assets/logo.png';
+// import PWAInstallButton from "../../components/PWAInstallButton";
 
 const projects = [
     { id: 1, name: "Warehouse A - North Wing" },
@@ -32,23 +31,24 @@ const ProjectSelection = () => {
 
     if (!currentUser) {
         return (
-            <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-[#74e1ce] via-[#30cbb0] to-[#107a88]">
-                <div className="w-full max-w-lg bg-white shadow-2xl rounded-3xl p-10 relative">
-                    <div className="absolute top-4 right-4">
+            <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#6b9e87] via-[#3b5e4c] to-[#1e3228]">
+                <div className="m-3 w-full max-w-lg bg-white shadow-2xl rounded-3xl p-10 relative">
+                    {/* <div className="absolute top-4 right-4">
                         <PWAInstallButton />
-                    </div>
+                    </div> */}
 
                     <img
-                        src={img}
+                        src={logo}
                         height={100}
                         width={100}
                         alt="Logo"
                         className="mx-auto mb-2"
                     />
                     <h2 className="text-3xl font-bold text-center mb-6 text-gray-800 font-sans">
-                        Inventory App
+                        Welcome to WareCount
                     </h2>
-
+                    <p> Enter your Name to access the system
+                    </p>
                     <div className="space-y-6">
                         <div>
                             <label className="block mb-2 text-gray-700 font-medium text-lg">Your Name</label>
